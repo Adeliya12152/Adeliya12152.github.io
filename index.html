@@ -1,0 +1,410 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Защитникам Отечества — Герои России</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * { scroll-behavior: smooth; }
+    .card-img-top { height: 250px; object-fit: cover; }
+    .gallery-img { height: 200px; object-fit: cover; border-radius: 8px; width: 100%; transition: 0.2s; }
+    .gallery-img:hover { transform: scale(1.02); }
+    .date-item { background: #f8f9fa; padding: 12px 16px; margin-bottom: 12px; border-left: 5px solid #dc3545; border-radius: 8px; font-weight: 500; transition: 0.2s; }
+    .date-item:hover { transform: translateX(5px); background: #fff0f0; }
+    .rounded-img { width: 55%; border-radius: 50%; box-shadow: 0 10px 20px rgba(0,0,0,0.2); padding: 0.4em; background: white; }
+    .btn-filter { margin: 0 6px 12px 6px; border-radius: 40px; padding: 8px 20px; font-weight: 600; transition: 0.2s; }
+    .btn-filter.active { background-color: #0d6efd; color: white; border-color: #0d6efd; }
+    .hero-badge { background: #e9ecef; padding: 4px 12px; border-radius: 30px; font-size: 0.75rem; display: inline-block; margin-right: 8px; margin-bottom: 8px; }
+    section { scroll-margin-top: 70px; }
+    .section-nav-panel { background: #f0f2f5; border-radius: 60px; padding: 12px 20px; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .navbar-brand { font-weight: bold; }
+    .gallery-caption { margin-top: 8px; text-align: center; font-weight: 500; color: #333; }
+    .back-to-menu { margin-top: 30px; text-align: center; }
+    .back-to-menu .btn { border-radius: 40px; padding: 8px 28px; transition: 0.2s; }
+    .back-to-menu .btn:hover { transform: translateY(-2px); }
+    hr { opacity: 0.4; }
+    .card { transition: transform 0.2s, box-shadow 0.2s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0,0,0,0.12); }
+  </style>
+</head>
+<body>
+
+<!-- Навигация -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow" id="top-nav">
+  <div class="container">
+    <a class="navbar-brand" href="#main">Защитникам Отечества</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#main">Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="#war">ВОВ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#local">Конфликты</a></li>
+        <li class="nav-item"><a class="nav-link" href="#modern">Современные герои</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Фото</a></li>
+        <li class="nav-item"><a class="nav-link" href="#silence">Память</a></li>
+        <li class="nav-item"><a class="nav-link" href="#dates">Даты</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">О проекте</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Главная -->
+<section id="main" class="container text-center my-5">
+  <div class="col-lg-8 mx-auto">
+    <img class="rounded-img" src="https://pic.rutubelist.ru/video/2024-11-13/74/70/74707cebbaad276a00dd298dabfa6730.jpg" alt="Защитникам">
+    <h1 class="mt-4 fw-bold">Защитникам Отечества посвящается</h1>
+    <p class="lead text-muted">Сайт памяти, чести и уважения всем, кто защищал и защищает Родину в разные эпохи.</p>
+    <div class="d-flex justify-content-center mt-4">
+      <div class="section-nav-panel" id="mainMenuPanel">
+        <a href="#war" class="btn btn-outline-danger">ВОВ</a>
+        <a href="#modern" class="btn btn-outline-primary">Современные герои</a>
+        <a href="#local" class="btn btn-outline-success">Локальные конфликты</a>
+        <a href="#gallery" class="btn btn-outline-secondary">Галерея</a>
+        <a href="#dates" class="btn btn-outline-warning">Памятные даты</a>
+        <a href="#silence" class="btn btn-outline-dark">Минута молчания</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ВОВ ========== -->
+<section id="war" class="container my-5">
+  <h2 class="text-center text-danger mb-4">Великая Отечественная война</h2>
+  <div class="d-flex justify-content-center gap-2 mb-4 flex-wrap">
+    
+  <div class="row g-4" id="warContainer">
+    <div class="col-md-4 war-card" data-war-type="soldier">
+      <div class="card h-100 shadow-sm border-0">
+        <img src="https://cdn.culture.ru/images/1915c5fd-8d35-5e79-a253-ae57d911c94c" class="card-img-top" alt="Матросов">
+        <div class="card-body">
+          <h4>Александр Матросов</h4>
+          <p class="text-muted">1924–1943 · Герой СССР (посмертно)</p>
+          <p><strong>Подвиг:</strong> 27 февраля 1943 года закрыл грудью амбразуру вражеского дзота, позволив батальону выполнить боевую задачу. Символ мужества и самопожертвования.</p>
+          <span class="hero-badge">⭐ Герой СССР</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 war-card" data-war-type="commander">
+      <div class="card h-100 shadow-sm border-0">
+        <img src="https://pic.rutubelist.ru/video/2024-11-13/f5/79/f579f4483ec131a003a070f2be585f1b.jpg" class="card-img-top" alt="Жуков">
+        <div class="card-body">
+          <h4>Георгий Жуков</h4>
+          <p class="text-muted">1896–1974 · Маршал Победы</p>
+          <p><strong>Подвиг:</strong> Четырежды Герой СССР. Руководил обороной Ленинграда, командовал Западным фронтом под Москвой, принял капитуляцию Германии.</p>
+          <span class="hero-badge">🏆 4 звезды Героя</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 war-card" data-war-type="soldier">
+      <div class="card h-100 shadow-sm border-0">
+        <img src="https://cdn.culture.ru/images/08ecd06c-7411-587e-9835-43a22832e7d3" class="card-img-top" alt="Тыл">
+        <div class="card-body">
+          <h4>Труженики тыла</h4>
+          <p class="text-muted">Миллионы незаметных героев</p>
+          <p><strong>Подвиг:</strong> Рабочие, женщины, дети у станков по 16 часов. Каждый третий снаряд — из рук тружениц. Без их труда Победа была бы невозможна.</p>
+          <span class="hero-badge">🏭 Трудовой подвиг</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="back-to-menu"><hr><a href="#mainMenuPanel" class="btn btn-outline-dark">⬅ Вернуться в меню</a></div>
+</section>
+
+<!-- ========== ЛОКАЛЬНЫЕ КОНФЛИКТЫ (РАСШИРЕНО) ========== -->
+<section id="local" class="container my-5 bg-light py-5 rounded-4">
+  <h2 class="text-center mb-4">Локальные конфликты — боль и доблесть</h2>
+  <div class="d-flex justify-content-center gap-2 flex-wrap mb-4">
+    <button class="btn btn-sm btn-outline-secondary conflict-filter-btn active" data-conflict="all">Все конфликты</button>
+    <button class="btn btn-sm btn-outline-secondary conflict-filter-btn" data-conflict="afgan">🇦🇫 Афганистан</button>
+    <button class="btn btn-sm btn-outline-secondary conflict-filter-btn" data-conflict="chechen">⚔️ Чечня</button>
+    <button class="btn btn-sm btn-outline-secondary conflict-filter-btn" data-conflict="siria">🇸🇾 Сирия</button>
+    <button class="btn btn-sm btn-outline-secondary conflict-filter-btn" data-conflict="other">🌍 Другие миссии</button>
+  </div>
+  <div class="row g-4" id="conflictContainer">
+    <div class="col-md-4 conflict-card" data-conflict-type="afgan">
+      <div class="card h-100 shadow-sm border-0">
+        <img src="https://storage.yandexcloud.net/moskvichmag/uploads/2023/07/afgan-1-1024x538.png" class="card-img-top" alt="Афганистан">
+        <div class="card-body">
+          <h5>Афганистан (1979–1989)</h5>
+          <p>Воины-интернационалисты, более 15 тыс. погибших. 9-я рота, высота 3234. Герои: В. Колесник, И. Пьянков.</p>
+          <span class="hero-badge">🇦🇫 9 лет войны</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 conflict-card" data-conflict-type="chechen">
+      <div class="card h-100 shadow-sm border-0">
+        <img src="https://nikantravel.ru/wp-content/uploads/2017/11/IMG_6441_pol1-1024x682.jpg" class="card-img-top" alt="Чечня">
+        <div class="card-body">
+          <h5>Первая чеченская (1994–1996)</h5>
+          <p>Штурм Грозного, подвиг майора Романова и 131-й майкопской бригады. Тысячи погибших.</p>
+          <span class="hero-badge">⚔️ 1994–1996</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 conflict-card" data-conflict-type="chechen">
+      <div class="card h-100 shadow-sm border-0">
+        <img src="https://s00.yaplakal.com/pics/pics_original/3/0/1/16505103.jpg" class="card-img-top" alt="6 рота">
+        <div class="card-body">
+          <h5>Вторая чеченская / 6-я рота</h5>
+          <p>90 десантников против 2500 боевиков. 84 погибших, 22 Героя России. Высота 776, 2000 год.</p>
+          <span class="hero-badge">🏅 6-я рота</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 conflict-card" data-conflict-type="siria">
+      <div class="card h-100 shadow-sm border-0">
+        <img src="https://tn.fishki.net/26/upload/post/201511/23/1747857/10_1.jpg" class="card-img-top" alt="Сирия">
+        <div class="card-body">
+          <h5>Сирия (2015–н.в.)</h5>
+          <p>Александр Прохоренко (вызвал огонь на себя), Роман Филипов (подорвал себя гранатой), Олег Пешков.</p>
+          <span class="hero-badge">🇸🇾 Борьба с террором</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 conflict-card" data-conflict-type="other">
+      <div class="card h-100 shadow-sm border-0">
+        <img src="https://avatars.mds.yandex.net/get-entity_search/6711483/726972362/S600xU_2x" class="card-img-top" alt="Миротворцы">
+        <div class="card-body">
+          <h5>Приднестровье (1992)</h5>
+          <p>Миротворческая миссия. Защита мирного населения, верность присяге. Десятки погибших российских миротворцев.</p>
+          <span class="hero-badge">🕊️ Миротворцы</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 conflict-card" data-conflict-type="other">
+      <div class="card h-100 shadow-sm border-0">
+        <img src="https://img.gazeta.ru/files3/517/12501517/RIAN_28027.HR-pic905-895x505-21798.jpg" class="card-img-top" alt="Абхазия">
+        <div class="card-body">
+          <h5>Абхазия и Югославия</h5>
+          <p>1990-е годы. Миротворческие и гуманитарные миссии. Подвиги российских десантников в Косово (марш-бросок на Приштину).</p>
+          <span class="hero-badge">🌍 Балканы, Кавказ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="back-to-menu"><hr><a href="#mainMenuPanel" class="btn btn-outline-dark">⬅ Вернуться в меню</a></div>
+</section>
+
+<!-- ========== СОВРЕМЕННЫЕ ГЕРОИ ========== -->
+<section id="modern" class="container my-5">
+  <h2 class="text-center text-primary mb-3">Современные герои России</h2>
+  <p class="text-center text-muted mb-4">Герои СВО, офицеры, добровольцы — наша гордость</p>
+  <div class="text-center mb-4">
+    <div class="btn-group flex-wrap justify-content-center" role="group">
+      <button class="btn btn-outline-secondary btn-filter active" data-filter="all">Все герои</button>
+      <button class="btn btn-outline-secondary btn-filter" data-filter="armor">Танкисты</button>
+      <button class="btn btn-outline-secondary btn-filter" data-filter="infantry">Пехота</button>
+      <button class="btn btn-outline-secondary btn-filter" data-filter="missile">Ракетные</button>
+      <button class="btn btn-outline-secondary btn-filter" data-filter="special">Спецназ</button>
+    </div>
+  </div>
+  <div class="row g-4" id="heroesContainer">
+    <div class="col-md-6 col-lg-4 hero-card" data-type="infantry special">
+      <div class="card h-100 shadow border-0 rounded-4">
+        <img src="https://gtrkkursk.ru/sites/default/files/styles/og-1200/public/news/68999/preview-1665194153.jpg" class="card-img-top" alt="Чебнёв">
+        <div class="card-body">
+          <h4>Сергей Чебнёв</h4>
+          <span class="hero-badge">Герой РФ (посмертно)</span>
+          <p><strong>Подвиг:</strong> В Курской области отразил штурм превосходящих сил, погиб, прикрывая отход товарищей. Подполковник.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4 hero-card" data-type="armor">
+      <div class="card h-100 shadow border-0 rounded-4">
+        <img src="https://storage.myseldon.com/news-pict-db/DB2D6FEF5E430BCEAC887183C59A959B" class="card-img-top" alt="Михайлов">
+        <div class="card-body">
+          <h4>Максим Михайлов</h4>
+          <span class="hero-badge">Герой РФ (посмертно)</span>
+          <p><strong>Подвиг:</strong> Танкист, уничтожил 3 БТР и до 20 боевиков. Эвакуировал экипаж из горящей машины, погиб.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4 hero-card" data-type="missile">
+      <div class="card h-100 shadow border-0 rounded-4">
+        <img src="https://www.mos.ru/upload/newsfeed/articles/4c64c00aaa7159843eb3ba901650cf08/3.jpg" class="card-img-top" alt="Бахарев">
+        <div class="card-body">
+          <h4>Максим Бахарев</h4>
+          <span class="hero-badge">Герой РФ</span>
+          <p><strong>Подвиг:</strong> Из ПТУР «Корнет» подбил 2 танка и 3 бронемашины. Обеспечил выход группы из окружения.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4 hero-card" data-type="special infantry">
+      <div class="card h-100 shadow border-0 rounded-4">
+        <img src="https://aif-s3.aif.ru/images/027/039/46991a3d7e8a72cec993e04eda1ab756.jpg" class="card-img-top" alt="Гаджимагомедов">
+        <div class="card-body">
+          <h4>Нурмагомед Гаджимагомедов</h4>
+          <span class="hero-badge">Герой РФ (посмертно)</span>
+          <p><strong>Подвиг:</strong> Первый Герой СВО. Окружённый, вызвал огонь на себя. Спецназ ГРУ.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4 hero-card" data-type="special">
+      <div class="card h-100 shadow border-0 rounded-4">
+        <img src="https://avatars.mds.yandex.net/i?id=e08afc92ecd38dade656065f66879b1a_l-5233576-images-thumbs&n=13" class="card-img-top" alt="Филипов">
+        <div class="card-body">
+          <h4>Роман Филипов</h4>
+          <span class="hero-badge">Герой РФ (посмертно)</span>
+          <p><strong>Подвиг:</strong> Лётчик, сбит в Сирии, подорвал себя гранатой с криком «Это вам за пацанов!».</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4 hero-card" data-type="infantry">
+      <div class="card h-100 shadow border-0 rounded-4">
+        <img src="https://cdnn1.ukraina.ru/img/103359/96/1033599664_0:25:1920:1105_1920x0_80_0_0_6f8ad757f9c5a77c4765f215616e2bb7.jpg.webp" class="card-img-top" alt="Норин">
+        <div class="card-body">
+          <h4>Евгений Норин</h4>
+          <span class="hero-badge">Герой РФ</span>
+          <p><strong>Подвиг:</strong> Разведчик, уничтожил два пулемётных расчёта, взял в плен трёх офицеров.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="back-to-menu"><hr><a href="#mainMenuPanel" class="btn btn-outline-dark">⬅ Вернуться в меню</a></div>
+</section>
+
+<!-- Галерея -->
+<section id="gallery" class="container my-5 bg-light py-5 rounded-4">
+  <h2 class="text-center mb-4">Фотогалерея памяти</h2>
+  <div class="row">
+    <div class="col-md-4 col-sm-6 mb-4"><img src="https://www.mos.ru/upload/newsfeed/articles/d4138e85526685105a3e67dd8606c0be/0-121834_(1).jpg" class="gallery-img"><div class="gallery-caption">Парад Победы</div></div>
+    <div class="col-md-4 col-sm-6 mb-4"><img src="https://минздрав.тверскаяобласть.рф/upload/iblock/d51/1fg1w4l6rbg6gcemmxf1697li9ghqh4s/Ржевский_мемориал_Советскому_солдату.jpg" class="gallery-img"><div class="gallery-caption">Ржевский мемориал</div></div>
+    <div class="col-md-4 col-sm-6 mb-4"><img src="https://avatars.mds.yandex.net/i?id=2d6c1c682a97d1bbbfac94c90557d96a2e34ca0c-5235730-images-thumbs&n=13" class="gallery-img"><div class="gallery-caption">Танк Т-34-85</div></div>
+  </div>
+  <div class="back-to-menu"><hr><a href="#mainMenuPanel" class="btn btn-outline-dark">⬅ Вернуться в меню</a></div>
+</section>
+
+<!-- Минута молчания -->
+<section id="silence" class="container my-5">
+  <div class="bg-dark text-white p-5 rounded text-center shadow">
+    <h3>Минута молчания</h3>
+    <p>Почтим память павших героев всех поколений</p>
+    <div class="display-1 my-4 fw-bold" id="timer">01:00</div>
+    <button class="btn btn-light me-2" onclick="startTimer()" id="startBtn">Начать</button>
+    <button class="btn btn-outline-light" onclick="resetTimer()" id="resetBtn" style="display:none">Сброс</button>
+  </div>
+  <div class="back-to-menu"><hr><a href="#mainMenuPanel" class="btn btn-outline-dark">⬅ Вернуться в меню</a></div>
+</section>
+
+<!-- Памятные даты -->
+<section id="dates" class="container my-5 bg-light py-5 rounded-4">
+  <h2 class="text-center mb-4">Памятные даты</h2>
+  <div class="col-md-8 offset-md-2">
+    <div class="date-item"><strong>27 января</strong> — День снятия блокады Ленинграда</div>
+    <div class="date-item"><strong>2 февраля</strong> — Сталинградская битва</div>
+    <div class="date-item"><strong>23 февраля</strong> — День защитника Отечества</div>
+    <div class="date-item"><strong>9 мая</strong> — День Победы</div>
+    <div class="date-item"><strong>22 июня</strong> — День памяти и скорби</div>
+    <div class="date-item"><strong>3 декабря</strong> — День Неизвестного Солдата</div>
+    <div class="date-item"><strong>15 февраля</strong> — День памяти воинов-интернационалистов</div>
+  </div>
+  <div class="back-to-menu"><hr><a href="#mainMenuPanel" class="btn btn-outline-dark">⬅ Вернуться в меню</a></div>
+</section>
+
+<!-- О проекте -->
+<section id="about" class="container my-5 text-center">
+  <h2 class="mb-3">О проекте</h2>
+  <p class="col-lg-8 mx-auto">Сайт создан ученицей 10 класса <strong>Нуруллиной Аделией</strong> в рамках проекта по информатике. Использованы HTML, CSS, Bootstrap 5. Цель — сохранить память о героях всех поколений.</p>
+  <div class="back-to-menu"><hr><a href="#mainMenuPanel" class="btn btn-outline-dark">⬅ Вернуться в меню</a></div>
+</section>
+
+<!-- Контакты -->
+<section id="contacts" class="container my-5 text-center bg-white p-4 rounded shadow-sm">
+  <ul class="list-group list-group-flush mx-auto" style="max-width: 400px">
+    <li class="list-group-item">📧 Email: adelianurullina8@gmail.com</li>
+    <li class="list-group-item">📞 Тел: +7 986 976-78-41</li>
+  </ul>
+</section>
+
+<section class="bg-primary text-white text-center py-4">
+  <h4 class="mb-2">Спасибо за память!</h4>
+  <a href="#main" class="btn btn-light mt-2">Наверх</a>
+</section>
+
+<footer class="text-center py-3 bg-dark text-white">
+  <p>© 2026 Защитникам Отечества — вечная слава героям!</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Таймер минуты молчания
+  let interval, timeLeft = 60, timer = document.getElementById("timer");
+  function format(t) { return `${Math.floor(t/60)}:${(t%60).toString().padStart(2,'0')}`; }
+  function startTimer() {
+    if(interval) return;
+    document.getElementById("startBtn").style.display = "none";
+    document.getElementById("resetBtn").style.display = "inline-block";
+    interval = setInterval(() => {
+      timeLeft--;
+      timer.textContent = format(timeLeft);
+      if(timeLeft <= 0) {
+        clearInterval(interval); interval = null;
+        timer.textContent = "Спасибо за память!";
+        document.getElementById("startBtn").style.display = "inline-block";
+        document.getElementById("resetBtn").style.display = "none";
+        timeLeft = 60;
+        timer.textContent = "01:00";
+      }
+    }, 1000);
+  }
+  function resetTimer() {
+    if(interval) { clearInterval(interval); interval = null; }
+    timeLeft = 60;
+    timer.textContent = format(60);
+    document.getElementById("startBtn").style.display = "inline-block";
+    document.getElementById("resetBtn").style.display = "none";
+  }
+
+  // Фильтр ВОВ
+  const warBtns = document.querySelectorAll('.war-filter-btn');
+  const warCards = document.querySelectorAll('.war-card');
+  warBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      warBtns.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      let type = this.getAttribute('data-war');
+      warCards.forEach(card => {
+        card.style.display = (type === 'all' || card.getAttribute('data-war-type') === type) ? '' : 'none';
+      });
+    });
+  });
+
+  // Фильтр конфликтов
+  const conflictBtns = document.querySelectorAll('.conflict-filter-btn');
+  const conflictCards = document.querySelectorAll('.conflict-card');
+  conflictBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      conflictBtns.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      let type = this.getAttribute('data-conflict');
+      conflictCards.forEach(card => {
+        card.style.display = (type === 'all' || card.getAttribute('data-conflict-type') === type) ? '' : 'none';
+      });
+    });
+  });
+
+  // Фильтр современных героев
+  const filterBtns = document.querySelectorAll(".btn-filter");
+  const heroCards = document.querySelectorAll(".hero-card");
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", function() {
+      filterBtns.forEach(b => b.classList.remove("active"));
+      this.classList.add("active");
+      const filterValue = this.getAttribute("data-filter");
+      heroCards.forEach(card => {
+        if(filterValue === "all") card.style.display = "block";
+        else {
+          const types = card.getAttribute("data-type").split(" ");
+          card.style.display = types.includes(filterValue) ? "block" : "none";
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
